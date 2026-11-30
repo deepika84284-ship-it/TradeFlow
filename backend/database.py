@@ -10,14 +10,12 @@ load_dotenv()
 MONGODB_URL = os.getenv("MONGODB_URL") or os.getenv("MONGODB_URI")
 DATABASE_NAME = os.getenv("DATABASE_NAME", "tradeflow")
 
-client = MongoClient(MONGODB_URL)
+client = MongoClient(
+    MONGODB_URL,
+    serverSelectionTimeoutMS=5000,
+    connectTimeoutMS=5000,
+)
 db = client[DATABASE_NAME]
-
-try:
-    client.admin.command("ping")
-    print("MongoDB Connected Successfully!")
-except Exception as e:
-    print("MongoDB Connection Failed:", e)
 
 
 def get_collection(name: str) -> Collection:
