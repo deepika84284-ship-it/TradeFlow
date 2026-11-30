@@ -1,0 +1,34 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. TradeFlow — Landing Page — Initial Screen
+2. TradeFlow — Dashboard
+3. TradeFlow — Customers
+4. TradeFlow — Products
+5. TradeFlow — Orders
+
+### Navigation Flow
+- TradeFlow — Customers:
+  - Element (xpath: `//nav//a[@data-path='dashboard']`) → TradeFlow — Dashboard (none transition)
+  - Element (xpath: `//nav//a[@data-path='products']`) → TradeFlow — Products (none transition)
+  - Element (xpath: `//nav//a[@data-path='orders']`) → TradeFlow — Orders (none transition)
+- TradeFlow — Orders:
+  - Element (xpath: `//nav//a[@data-path='dashboard']`) → TradeFlow — Dashboard (none transition)
+  - Element (xpath: `//nav//a[@data-path='customers']`) → TradeFlow — Customers (none transition)
+  - Element (xpath: `//nav//a[@data-path='products']`) → TradeFlow — Products (none transition)
+- TradeFlow — Landing Page:
+  - Element (xpath: `//button[@data-action='trial']`) → TradeFlow — Dashboard (push transition)
+- TradeFlow — Products:
+  - Element (xpath: `//nav//a[@data-path='dashboard']`) → TradeFlow — Dashboard (none transition)
+  - Element (xpath: `//nav//a[@data-path='customers']`) → TradeFlow — Customers (none transition)
+  - Element (xpath: `//nav//a[@data-path='orders']`) → TradeFlow — Orders (none transition)
+- TradeFlow — Dashboard:
+  - Element (xpath: `//a[contains(text(), 'View all')]`) → TradeFlow — Orders (push transition)
+  - Element (xpath: `//button[@id='new-order-btn']`) → TradeFlow — Orders (push transition)
+  - Element (xpath: `//nav//a[@data-path='customers']`) → TradeFlow — Customers (none transition)
+  - Element (xpath: `//nav//a[@data-path='products']`) → TradeFlow — Products (none transition)
+  - Element (xpath: `//nav//a[@data-path='orders']`) → TradeFlow — Orders (none transition)
+
+Make sure the screen are connected as defined in the navigation flow.

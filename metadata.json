@@ -1,0 +1,6 @@
+{
+  "name": "TradeFlow",
+  "description": "The Operating System for Modern Trade — unify global orders, real-time inventory, customer accounts, and operations analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
